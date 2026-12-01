@@ -7,6 +7,7 @@ on:
       - "*.x"
     paths:
       - "docs/**"
+      - ".github/workflows/docs-pr-checks.yml"
 
 permissions:
   contents: read

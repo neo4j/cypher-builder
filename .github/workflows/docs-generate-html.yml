@@ -12,6 +12,7 @@ on:
       - "2.x"
     paths:
       - "docs/**"
+      - ".github/workflows/docs-generate-html.yml"
   workflow_dispatch:
 
 # change `dev` and `main` according to your repository's branch names
