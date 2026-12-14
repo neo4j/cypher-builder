@@ -1,33 +1,34 @@
 name: "Verify docs PR"
 
-on:
-  pull_request:
-    branches:
-      - main
-      - "*.x"
-    paths:
-      - "docs/**"
-      - ".github/workflows/docs-pr-checks.yml"
-
 permissions:
   contents: read
   pull-requests: read
 
+on:
+  pull_request:
+    branches:
+      - main
+      - 2.x
+    paths:
+      - "docs/**"
+      - .github/workflows/docs-pr-checks.yml
+
 jobs:
+
   #  Generate HTML
   docs-build-pr:
-    uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@dbc5d267b0041a682ff2b85551ee4bc3aa595a2e # v2
+    uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@v2
     with:
       deploy-id: ${{ github.event.number }}
       retain-artifacts: 14
-      docs-dir: "docs"
+      docs-dir: docs
 
   # Parse the json log output from the HTML build, and output warnings and errors as annotations
   # Optionally, fail the build if there are warnings or errors
   # By default, the job fails if there are errors, passes if there are warnings only.
   docs-verify-pr:
     needs: docs-build-pr
-    uses: neo4j/docs-tools/.github/workflows/reusable-docs-verify.yml@dbc5d267b0041a682ff2b85551ee4bc3aa595a2e # v2
+    uses: neo4j/docs-tools/.github/workflows/reusable-docs-verify.yml@v2
     with:
       failOnWarnings: true
 
@@ -46,12 +47,12 @@ jobs:
         id: get-file-changes
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
-          separator: ","
+          separator: ','
           files_yaml: |
             pages:
-            - '**/modules/**/pages/**/*.adoc'
+            - 'docs/modules/**/pages/**/*.adoc'
             asciidoc:
-            - '**/modules/**/*.adoc'
+            - 'docs/modules/**/*.adoc'
 
   # Generate a PR comment if the docs are using the pageList extension
   # The extension maps asciidoc source files to their HTML output paths
@@ -59,7 +60,7 @@ jobs:
   docs-updates-comment-pr:
     if: needs.docs-build-pr.outputs.pages-listed == 'success'
     needs: [docs-build-pr, docs-changes-pr]
-    uses: neo4j/docs-tools/.github/workflows/reusable-docs-pr-changes.yml@dbc5d267b0041a682ff2b85551ee4bc3aa595a2e # v2
+    uses: neo4j/docs-tools/.github/workflows/reusable-docs-pr-changes.yml@v2
     with:
       pages-modified: ${{ needs.docs-changes-pr.outputs.pages-modified }}
       pages-added: ${{ needs.docs-changes-pr.outputs.pages-added }}
