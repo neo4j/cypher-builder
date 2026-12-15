@@ -58,7 +58,7 @@ jobs:
   docs-build:
     name: Generate HTML
     needs: prepare-ref-env
-    uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@dbc5d267b0041a682ff2b85551ee4bc3aa595a2e # v2
+    uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@ceb2c48cc93218b76c6fba361836aa530349c65a # v2
     with:
       build-ref: ${{needs.prepare-ref-env.outputs.build-ref}}
       docs-dir: "docs"
@@ -68,7 +68,7 @@ jobs:
   docs-verify:
     name: Verify HTML
     needs: docs-build
-    uses: neo4j/docs-tools/.github/workflows/reusable-docs-verify.yml@dbc5d267b0041a682ff2b85551ee4bc3aa595a2e # v2
+    uses: neo4j/docs-tools/.github/workflows/reusable-docs-verify.yml@ceb2c48cc93218b76c6fba361836aa530349c65a # v2
     with:
       failOnWarnings: true
 
