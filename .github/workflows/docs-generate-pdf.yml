@@ -19,26 +19,25 @@ on:
         type: choice
         required: true
         options:
-        - dev
-        - prod
+          - dev
+          - prod
       build-ref:
         description: "The branch to build. Leave blank to build the branch this workflow runs on."
         type: string
         required: false
-        default: ''
+        default: ""
       docset-path:
         description: "For a repository with several docsets: the folder of the one docset to build a PDF for, for example java-manual. Set by the trigger. Blank for a repository with one docset."
         type: string
         required: false
-        default: ''
+        default: ""
       shared-paths:
         description: "Comma-separated folders the docset depends on, for example common-content. Set by the trigger, and only with docset-path."
         type: string
         required: false
-        default: ''
+        default: ""
 
 jobs:
-
   docs-build-pdf:
     name: Generate PDF
     uses: neo4j/docs-tools/.github/workflows/reusable-docs-pdf-build.yml@v2
@@ -48,7 +47,7 @@ jobs:
       publish-env: ${{ inputs.publish-env }}
       docset-path: ${{ inputs.docset-path }}
       shared-paths: ${{ inputs.shared-paths }}
-      docs-dir: 'docs'
+      docs-dir: "docs"
 
   # Hand off to docs-publish to publish the PDF. The docset and version
   # come from docs-build-pdf, which reads them from the build path of the PDF.

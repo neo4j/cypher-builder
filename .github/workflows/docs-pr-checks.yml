@@ -14,7 +14,6 @@ on:
       - .github/workflows/docs-pr-checks.yml
 
 jobs:
-
   #  Generate HTML
   docs-build-pr:
     uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@v2
@@ -47,7 +46,7 @@ jobs:
         id: get-file-changes
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
-          separator: ','
+          separator: ","
           files_yaml: |
             pages:
             - 'docs/modules/**/pages/**/*.adoc'
